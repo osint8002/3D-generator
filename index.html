@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chibi 3D Generator - KaO'sint</title>
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shorcut icon" href="img/icone.png">
+    
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="bars-box">
+        <div class="bar" style="--i:6"></div>
+        <div class="bar" style="--i:5"></div>
+        <div class="bar" style="--i:4"></div>
+        <div class="bar" style="--i:3"></div>
+        <div class="bar" style="--i:2"></div>
+        <div class="bar" style="--i:1"></div>
+    </div>
+s
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class='bx bxs-magic-wand'></i>
+            KaO'sint.
+        </div>
+        <div class="header-info">
+            Chibi 3D Generator
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1>✨ Transformez vos Photos en Chibi 3D ✨</h1>
+            <p>Uploadez votre photo et laissez l'intelligence artificielle créer une version chibi 3D unique et adorable de vous ou de vos personnages préférés !</p>
+        </div>
+
+        <!-- Options Section -->
+        <div class="options-section">
+            <h3><i class='bx bx-cog'></i> Options de Personnalisation</h3>
+            <div class="options-grid">
+                <div class="option-group">
+                    <label><i class='bx bx-palette'></i> Style de Rendu</label>
+                    <select id="renderStyle">
+                        <option value="3d">3D Chibi</option>
+                        <option value="3d-realistic">3D Réaliste</option>
+                        <option value="3d-cartoon">3D Cartoon</option>
+                        <option value="clay">Clay/Argile</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label><i class='bx bx-sun'></i> Éclairage</label>
+                    <select id="lighting">
+                        <option value="studio">Studio Professionnel</option>
+                        <option value="natural">Naturel Doux</option>
+                        <option value="dramatic">Dramatique</option>
+                        <option value="colorful">Coloré Vibrant</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label><i class='bx bx-image'></i> Arrière-plan</label>
+                    <select id="background">
+                        <option value="gradient">Gradient Coloré</option>
+                        <option value="solid">Couleur Unie</option>
+                        <option value="nature">Nature</option>
+                        <option value="abstract">Abstrait</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label><i class='bx bx-smile'></i> Expression</label>
+                    <select id="expression">
+                        <option value="happy">Joyeux</option>
+                        <option value="cute">Mignon</option>
+                        <option value="cool">Cool</option>
+                        <option value="playful">Joueur</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <h2><i class='bx bx-upload'></i> Upload Photo</h2>
+
+                <div class="upload-area" id="uploadArea">
+                    <i class='bx bx-cloud-upload'></i>
+                    <h3>Glissez votre photo ici</h3>
+                    <p>ou cliquez pour sélectionner</p>
+                    <p style="margin-top: 1rem; font-size: 1.3rem;">Formats: JPG, PNG, WEBP</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/*">
+
+                <div class="preview-container" id="previewContainer">
+                    <img id="previewImage" class="preview-image" alt="Preview">
+                    <button class="btn" id="generateBtn">
+                        <i class='bx bx-magic-wand'></i>
+                        Générer Chibi 3D
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div class="result-section">
+                <h2><i class='bx bx-image-alt'></i> Résultat</h2>
+
+                <div class="result-placeholder" id="resultPlaceholder">
+                    <i class='bx bx-image-add'></i>
+                    <h3>Votre Chibi 3D apparaîtra ici</h3>
+                    <p>Uploadez une photo pour commencer la magie ✨</p>
+                </div>
+
+                <div class="loading-state" id="loadingState">
+                    <div class="spinner"></div>
+                    <h3>Génération en cours...</h3>
+                    <p>L'IA analyse votre photo et crée votre Chibi 3D</p>
+
+                    <div class="progress-steps">
+                        <div class="progress-step" id="step1">
+                            <i class='bx bx-search'></i>
+                            <span>Analyse de la photo...</span>
+                        </div>
+                        <div class="progress-step" id="step2">
+                            <i class='bx bx-brain'></i>
+                            <span>Création de la description Chibi...</span>
+                        </div>
+                        <div class="progress-step" id="step3">
+                            <i class='bx bx-image-add'></i>
+                            <span>Génération de l'image 3D...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-content" id="resultContent">
+                    <div class="description-box" id="descriptionBox">
+                        <h3><i class='bx bx-bulb'></i> Description Chibi Générée</h3>
+                        <p id="descriptionText"></p>
+                    </div>
+
+                    <img id="generatedImage" class="generated-image" alt="Chibi 3D Generated">
+
+                    <div class="action-buttons">
+                        <button class="btn btn-download" id="downloadBtn">
+                            <i class='bx bx-download'></i>
+                            Télécharger
+                        </button>
+                        <button class="btn" id="newImageBtn">
+                            <i class='bx bx-refresh'></i>
+                            Nouvelle Photo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
+
